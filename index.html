@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>Pulse Spacing | A model neuron</title
+  ><style>
+    body {
+      background: #101920;
+      color: #f7f1e6;
+      margin: 3vw auto;
+      max-width: 900px;
+      padding: 0 4vw;
+      font: 17px/1.45 Arial;
+    }
+    header,
+    label,
+    section {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    header,
+    small {
+      font: 14px monospace;
+      color: #80e6cc;
+    }
+    h1 {
+      font: normal clamp(37px, 6vw, 64px)/1 Georgia;
+      margin: 25px 0 10px;
+    }
+    article {
+      border: 1px solid #354d54;
+      background:
+        linear-gradient(#203239 1px, transparent 1px),
+        linear-gradient(90deg, #203239 1px, transparent 1px);
+      background-size: 24px 24px;
+      padding: 12px;
+      border-radius: 14px;
+    }
+    svg {
+      display: block;
+      width: 100%;
+    }
+    b {
+      color: #ffd182;
+      font-size: 23px;
+    }
+    button {
+      padding: 12px 18px;
+      border: 0;
+      border-radius: 25px;
+      background: #85efd3;
+      color: #102520;
+      font: inherit;
+      cursor: pointer;
+    }
+    main {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin: 20px 0;
+    }
+    input {
+      width: 100%;
+      accent-color: #8cf5cf;
+    }
+    summary {
+      cursor: pointer;
+    }
+    a {
+      color: #85efd3;
+    }
+    @media (max-width: 500px) {
+      main {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+  <header>PULSE SPACING <span>01 / MODEL NEURON</span></header>
+  <h1>Same eight pulses. Different reply.</h1>
+  <p>
+    Each pulse adds 0.45 units. Can the model reach 1 before the input leaks
+    away?
+  </p>
+  <article>
+    <section><small>VOLTAGE / NORMALIZED</small><b id="count"></b></section>
+    <svg
+      viewBox="0 0 620 199"
+      role="img"
+      aria-label="Membrane trace. Orange stems mark spikes and white ticks mark inputs."
+      id="trace"
+    ></svg>
+    <section>
+      <small>0 ms</small><small>WHITE / INPUT &nbsp; GOLD / SPIKE</small
+      ><small>240 ms</small>
+    </section>
+  </article>
+  <main>
+    <div>
+      <label for="gap">Pulse spacing <b id="g"></b></label
+      ><input id="gap" type="range" min="1" max="30" value="20" />
+    </div>
+    <div>
+      <label for="tau">Leak time constant <b id="t"></b></label
+      ><input id="tau" type="range" min="3" max="40" value="15" />
+    </div>
+  </main>
+  <section>
+    <button id="burst">Cluster pulses</button
+    ><button id="spread">Spread out</button>
+  </section>
+  <p id="result" aria-live="polite"></p>
+  <details>
+    <summary>Read the equation and source</summary>
+    Between inputs the voltage decays exponentially toward zero. At each pulse
+    add 0.45. At or above 1, record a spike and reset to zero. This ideal model
+    omits a refractory interval and action potential shape. Parameters are
+    illustrative. No human measurements. See
+    <a href="https://neuronaldynamics.epfl.ch/online/Ch1.S3.html"
+      >Gerstner et al., Neuronal Dynamics §1.3</a
+    >.
+  </details>
+  <script src="app.js"></script>
+</html>
