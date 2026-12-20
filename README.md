@@ -6,3 +6,9 @@ Open index.html locally. Switch between Cluster pulses and Spread out, then vary
 Educational simulation only. Normalized voltage, zero reset, no refractory time, illustrative constants. No recorded data. Model adapted from [Gerstner, Kistler, Naud and Paninski, Neuronal Dynamics, §1.3](https://neuronaldynamics.epfl.ch/online/Ch1.S3.html).
 
 Created for NeuroQuest. OpenAI Codex generated the idea, implementation, tests and write-up and performed verification.
+
+## Browser experiment
+
+![Wide gaps](before.jpg)
+
+![Clustered inputs](after.jpg)
